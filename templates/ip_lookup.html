@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}IP Lookup{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>IP Lookup</h1>
+    <p>Enter an IP address below to check if it's associated with malicious activity. The lookup uses the ipapi.is service to detect abuser, tor, proxy and VPN flags.</p>
+    <form method="post" class="form-group">
+        <input type="text" name="ip" class="input-field" placeholder="Enter IP address" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <button type="submit" class="btn">Check IP</button>
+    </form>
+    {% if error %}
+    <div class="error-message" style="color: #c0392b; margin-top: 1rem;">{{ error }}</div>
+    {% endif %}
+    {% if result %}
+    <div class="result-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; margin-top: 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h2>Lookup Results for {{ result.ip }}</h2>
+        <ul style="list-style: none; padding: 0;">
+            <li><strong>Abuser:</strong> {{ result.is_abuser }}</li>
+            <li><strong>Abuser Score:</strong> {{ result.abuser_score if result.abuser_score else "N/A" }}</li>
+            <li><strong>Tor:</strong> {{ result.is_tor }}</li>
+            <li><strong>Proxy:</strong> {{ result.is_proxy }}</li>
+            <li><strong>VPN:</strong> {{ result.is_vpn }}</li>
+            {% if result.company %}<li><strong>Company:</strong> {{ result.company }}</li>{% endif %}
+        </ul>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Powered by <a href="https://ipapi.is/" target="_blank">ipapi.is</a>.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

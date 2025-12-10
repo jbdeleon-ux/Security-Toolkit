@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{#
+  The About page provides personal information about the developer and
+  details about the project. Replace the placeholders with your own
+  information, update the image, and add your social links and skills.
+#}
+
+{% block title %}Security Toolkit - About Me{% endblock %}
+
+{% block content %}
+<div class="container about-container">
+    <h1>About Me</h1>
+    <div class="about-card">
+        <div class="profile-section">
+            <div class="profile-image">
+                <!-- Use your own image by placing it in static/images and updating the filename below -->
+                <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Developer Profile">
+            </div>
+            <div class="profile-info">
+                <h2>Jayden Deleon</h2>
+                <p class="title">Security Enthusiast &amp; Web Developer</p>
+                <p class="contact">
+                    <a href="mailto:your.email@example.com">your.email@example.com</a>
+                </p>
+                <div class="social-links">
+                    <!-- Replace these with your actual social profiles -->
+                    <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        <div class="about-content">
+            <h3>About This Project</h3>
+            <p>
+                Security Toolkit is a Flask-based web application that provides various security and
+                utility tools including QR code generation, IP address reputation checking, and email breach detection.
+            </p>
+            <p>
+                This project was developed as part of a learning exercise to demonstrate Flask web
+                application development and the integration of various security APIs.
+            </p>
+            <h3>My Background</h3>
+            <p>
+                My name is Jayden Deleon, I go to Utica University, and I really LOVE Valorant/TacFPS.
+            </p>
+            <h3>Skills &amp; Technologies</h3>
+            <div class="skills-section">
+                <div class="skill-category">
+                    <h4>Programming Languages</h4>
+                    <ul>
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                        <li>HTML/CSS</li>
+                        <!-- Add more languages as needed -->
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Frameworks &amp; Tools</h4>
+                    <ul>
+                        <li>Flask</li>
+                        <li>Git &amp; GitHub</li>
+                        <li>RESTful APIs</li>
+                        <!-- Add more frameworks/tools as needed -->
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Security Knowledge</h4>
+                    <ul>
+                        <li>Network Security</li>
+                        <li>Web Application Security</li>
+                        <li>Security Best Practices</li>
+                        <!-- Add more security skills as needed -->
+                    </ul>
+                </div>
+            </div>
+            <h3>Contact Me</h3>
+            <p>
+                Feel free to reach out if you have any questions about this project or if you'd like
+                to collaborate on future security-related projects.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

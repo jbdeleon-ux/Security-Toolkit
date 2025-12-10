@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Email Breach Check{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Email Breach Check</h1>
+    <p>Enter your email address below to see if it has been involved in a data breach. This uses the LeakCheck public API to check for compromised credentials.</p>
+    <form method="post" class="form-group">
+        <input type="email" name="email" class="input-field" placeholder="Enter your email" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <button type="submit" class="btn">Check Email</button>
+    </form>
+    {% if error %}
+    <div class="error-message" style="color: #c0392b; margin-top: 1rem;">{{ error }}</div>
+    {% endif %}
+    {% if result %}
+    <div class="result-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; margin-top: 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h2>Results for {{ result.email }}</h2>
+        {% if result.found > 0 %}
+        <p><strong>Breaches Found:</strong> {{ result.found }}</p>
+        {% if result.fields %}
+        <p><strong>Breached Fields:</strong> {{ result.fields | join(', ') }}</p>
+        {% endif %}
+        {% if result.sources %}
+        <p><strong>Sources:</strong></p>
+        <ul>
+            {% for source in result.sources %}
+            <li>{{ source.name }} ({{ source.date }})</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% else %}
+        <p>No breaches were found for this email address.</p>
+        {% endif %}
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Powered by <a href="https://leakcheck.io/" target="_blank">LeakCheck</a>.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

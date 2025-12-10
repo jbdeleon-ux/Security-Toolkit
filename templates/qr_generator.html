@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}QR Code Generator{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>QR Code Generator</h1>
+    <p>Enter any text or URL below to generate a QR code. The QR code will appear once you submit the form.</p>
+    <form method="post" class="form-group">
+        <input type="text" name="data" class="input-field" placeholder="Enter text or URL" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <button type="submit" class="btn">Generate QR Code</button>
+    </form>
+    {% if qr_url %}
+    <div class="qr-result" style="margin-top: 2rem; text-align: center;">
+        <h2>Your QR Code</h2>
+        <img src="{{ qr_url }}" alt="QR Code" style="max-width: 300px; border: 1px solid #ddd; padding: 10px; background: #fff;" />
+        <p style="margin-top: 1rem;">Right‑click or long‑press the image to save it.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
